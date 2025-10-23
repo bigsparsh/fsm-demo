@@ -1,0 +1,140 @@
+[gd_scene load_steps=4 format=3 uid="uid://dwqquy8ilvgky"]
+
+[ext_resource type="PackedScene" uid="uid://cunejq8qx2ccb" path="res://platforms/scenes/platform.tscn" id="1_80nbo"]
+[ext_resource type="PackedScene" uid="uid://vmk85cqnfj8o" path="res://player/scenes/player.tscn" id="1_e2o6t"]
+[ext_resource type="Script" uid="uid://bagf1oeqakw7j" path="res://utils/button_controller.gd" id="3_feb5d"]
+
+[node name="Game" type="Node2D"]
+
+[node name="Player" parent="." instance=ExtResource("1_e2o6t")]
+z_index = 999
+position = Vector2(114, 508)
+JUMP_VELOCITY = -550.0
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+zoom = Vector2(1.5, 1.5)
+position_smoothing_enabled = true
+
+[node name="Platforms" type="Node2D" parent="."]
+
+[node name="Platform" parent="Platforms" instance=ExtResource("1_80nbo")]
+position = Vector2(603, 616)
+scale = Vector2(34.37974, -0.9855957)
+
+[node name="Platform8" parent="Platforms" instance=ExtResource("1_80nbo")]
+position = Vector2(1, 20)
+rotation = 1.5707964
+scale = Vector2(34.37974, -0.9855957)
+
+[node name="Platform9" parent="Platforms" instance=ExtResource("1_80nbo")]
+position = Vector2(1197, 16)
+rotation = 1.5707964
+scale = Vector2(34.37974, -0.9855957)
+
+[node name="Platform17" parent="Platforms" instance=ExtResource("1_80nbo")]
+position = Vector2(1054, -139)
+rotation = 1.5707964
+scale = Vector2(34.37974, -0.9855957)
+
+[node name="Platform2" parent="Platforms" instance=ExtResource("1_80nbo")]
+position = Vector2(227, 566)
+
+[node name="Platform3" parent="Platforms" instance=ExtResource("1_80nbo")]
+position = Vector2(387, 519)
+
+[node name="Platform5" parent="Platforms" instance=ExtResource("1_80nbo")]
+position = Vector2(466, 463)
+
+[node name="Platform6" parent="Platforms" instance=ExtResource("1_80nbo")]
+position = Vector2(534, 520)
+
+[node name="Platform7" parent="Platforms" instance=ExtResource("1_80nbo")]
+position = Vector2(617, 568)
+
+[node name="Platform4" parent="Platforms" instance=ExtResource("1_80nbo")]
+position = Vector2(300, 520)
+
+[node name="Platform10" parent="Platforms" instance=ExtResource("1_80nbo")]
+position = Vector2(218, 418)
+
+[node name="Platform11" parent="Platforms" instance=ExtResource("1_80nbo")]
+position = Vector2(205, 263)
+rotation = 2.8854654
+
+[node name="Platform12" parent="Platforms" instance=ExtResource("1_80nbo")]
+position = Vector2(196, 101.99999)
+rotation = 2.8854654
+
+[node name="Platform13" parent="Platforms" instance=ExtResource("1_80nbo")]
+position = Vector2(844, 534)
+
+[node name="Platform14" parent="Platforms" instance=ExtResource("1_80nbo")]
+position = Vector2(835, 386)
+
+[node name="Platform15" parent="Platforms" instance=ExtResource("1_80nbo")]
+position = Vector2(822, 231)
+rotation = 2.8854654
+
+[node name="Platform16" parent="Platforms" instance=ExtResource("1_80nbo")]
+position = Vector2(813, 70)
+rotation = 2.8854654
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="MoveLeftBtn" type="Button" parent="CanvasLayer"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -189.0
+offset_top = -33.0
+offset_right = -105.0
+offset_bottom = -2.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "move_left"
+
+[node name="MoveRightBtn" type="Button" parent="CanvasLayer"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -98.0
+offset_top = -34.0
+offset_right = -3.0
+offset_bottom = -3.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "move_right"
+
+[node name="JumpBtn" type="Button" parent="CanvasLayer"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -45.0
+offset_right = 58.0
+offset_bottom = -14.0
+grow_vertical = 0
+text = "jump"
+
+[node name="DashBtn" type="Button" parent="CanvasLayer"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = -88.0
+offset_right = 58.0
+offset_bottom = -57.0
+grow_vertical = 0
+text = "dash"
+
+[node name="ButtonController" type="Node" parent="CanvasLayer"]
+script = ExtResource("3_feb5d")
+
+[connection signal="pressed" from="CanvasLayer/MoveLeftBtn" to="CanvasLayer/ButtonController" method="_on_move_left_btn_pressed"]
+[connection signal="pressed" from="CanvasLayer/MoveRightBtn" to="CanvasLayer/ButtonController" method="_on_move_right_btn_pressed"]
+[connection signal="pressed" from="CanvasLayer/JumpBtn" to="CanvasLayer/ButtonController" method="_on_jump_btn_pressed"]
+[connection signal="pressed" from="CanvasLayer/DashBtn" to="CanvasLayer/ButtonController" method="_on_dash_btn_pressed"]
